@@ -131,7 +131,7 @@ cp db/.env.sample db/.env
 cp proxy/.env.sample proxy/.env
 ```
 > [!NOTE]
-> ローカル環境でのデフォルトドメインは `cource-navigator.localhost` に設定されています。
+> ローカル環境では `http://localhost/` と、デフォルトドメインの `http://cource-navigator.localhost/` のどちらからでもアクセスできます。
 
 #### 3. プロキシ層の起動
 リバースプロキシである Traefik を起動します。
@@ -163,9 +163,9 @@ docker compose up -d --build
 
 | サービス名 | アクセスURL | 役割 |
 | :--- | :--- | :--- |
-| **Frontend Web UI** | [http://cource-navigator.localhost/](http://cource-navigator.localhost/) | 授業検索・グラフ可視化画面 |
-| **Backend API** | [http://cource-navigator.localhost/api/](http://cource-navigator.localhost/api/) | FastAPIエンドポイント (Docs: `/api/docs`) |
-| **Neo4j Browser** | [http://cource-navigator.localhost/browser/](http://cource-navigator.localhost/browser/) | グラフおよびベクトル構造のクエリ・可視化ツール |
+| **Frontend Web UI** | [http://localhost/](http://localhost/) / [http://cource-navigator.localhost/](http://cource-navigator.localhost/) | 授業検索・グラフ可視化画面 |
+| **Backend API** | [http://localhost/api/](http://localhost/api/) / [http://cource-navigator.localhost/api/](http://cource-navigator.localhost/api/) | FastAPIエンドポイント (Docs: `/api/docs`) |
+| **Neo4j Browser** | [http://localhost/browser/](http://localhost/browser/) / [http://cource-navigator.localhost/browser/](http://cource-navigator.localhost/browser/) | グラフおよびベクトル構造のクエリ・可視化ツール |
 | **Traefik Dashboard** | [http://localhost:8080/](http://localhost:8080/) | プロキシのルーティング状態確認ツール |
 
 * Neo4j Browser の初期ログイン情報は `db/.env` 内の `NEO4J_AUTH` 設定に依存します。
